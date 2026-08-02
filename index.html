@@ -1,13 +1,166 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Git Practical</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f4f7ff;
+            --card: #ffffff;
+            --text: #14213d;
+            --accent: #4f46e5;
+            --accent-soft: #e0e7ff;
+        }
+
+        body.dark {
+            color-scheme: dark;
+            --bg: #111827;
+            --card: #1f2937;
+            --text: #f9fafb;
+            --accent: #8b5cf6;
+            --accent-soft: #312e81;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, var(--accent-soft), var(--bg));
+            color: var(--text);
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+        }
+
+        .container {
+            width: min(900px, 100%);
+            background: var(--card);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        h1 { margin: 0 0 8px; font-size: 2.2rem; }
+        h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--accent); }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        button {
+            border: none;
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-size: 1rem;
+            cursor: pointer;
+            background: var(--accent);
+            color: white;
+            transition: transform 0.2s ease;
+        }
+
+        button:hover { transform: translateY(-2px); }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .card {
+            padding: 16px;
+            border-radius: 14px;
+            background: var(--bg);
+            border: 1px solid rgba(79, 70, 229, 0.15);
+        }
+
+        .card h3 { margin-top: 0; }
+
+        .status {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(128, 128, 128, 0.2);
+        }
+    </style>
 </head>
 <body>
-    <h1>Git Practical</h1>
-    <h2>Divyanshi Tripathi</h2>
-    <p>Git Practical</p>
-    <p>Git Practical by Divyanshi Tripathi</p>
-    <p>Welcome to my Git Practical.</p>
+    <div class="container">
+        <p class="eyebrow">Git Practical</p>
+        <h1>Git Practical</h1>
+        <h2>Divyanshi Tripathi</h2>
+        <p>Welcome to my Git Practical. This page now includes a few simple interactive features.</p>
+        <h3>Latest Update</h3>
+        <p>This content was added after the first commit.</p>
+        <div class="actions">
+            <button id="themeToggle">Switch to Dark Mode</button>
+            <button id="quoteButton">Show a Git Tip</button>
+        </div>
+
+        <div class="features">
+            <article class="card">
+                <h3>Version Control</h3>
+                <p>Track changes clearly and keep your project history organized.</p>
+            </article>
+            <article class="card">
+                <h3>Collaboration</h3>
+                <p>Work with teammates using branches and pull requests.</p>
+            </article>
+            <article class="card">
+                <h3>Progress Tracker</h3>
+                <p>Monitor your updates and keep the workflow moving smoothly.</p>
+            </article>
+        </div>
+
+        <div class="status">
+            <p id="datetime">Current time: --</p>
+            <p id="quoteText">Commit often and keep your messages clear.</p>
+        </div>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const quoteButton = document.getElementById('quoteButton');
+        const datetime = document.getElementById('datetime');
+        const quoteText = document.getElementById('quoteText');
+
+        const tips = [
+            'Commit often and keep your messages clear.',
+            'Use branches to try new ideas safely.',
+            'Pull before you push to avoid conflicts.'
+        ];
+
+        function updateTime() {
+            datetime.textContent = 'Current time: ' + new Date().toLocaleString();
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            const isDark = document.body.classList.contains('dark');
+            themeToggle.textContent = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+        });
+
+        quoteButton.addEventListener('click', () => {
+            const tip = tips[Math.floor(Math.random() * tips.length)];
+            quoteText.textContent = tip;
+        });
+
+        updateTime();
+        setInterval(updateTime, 1000);
+    </script>
 </body>
 </html>
